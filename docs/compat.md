@@ -1,36 +1,40 @@
-# Windows 7 兼容性验证
+# Windows 7 兼容性验证（预验证清单，未在 Windows 7 实机验证）
+
+> 本文档是**预期/待验证清单**，不是实测报告：下文结论仅来自 Linux 上的代码审查与静态检查，未在 Windows 7 实机、也未在 Python 3.8 运行时上观察下述结果。`docs/compatibility.md` 的规则同样适用于本文——未实测，不得标为已验证。
 
 ## 系统信息
 
-- **测试平台**：本仓库在 Linux (Python 3.11.6) 上进行代码审查和语法验证
+- **测试平台**：本仓库在 Linux (Python 3.11.6) 上进行代码审查和语法验证（本环境无 `python3.8` 可执行文件，未在 Python 3.8 运行时实测）
 - **目标平台**：Windows 7 SP1 (x64 和 x86)
-- **使用 Python 版本**：3.8.10（Windows 7 的最后支持版本）
+- **目标 Python 版本**：3.8.10（Windows 7 的最后支持版本，待在 Win7 实机验证）
 - **PyInstaller 版本**：5.x（6.x 开始不保证 Windows 7 兼容性）
-- **pyserial 版本**：3.5（完全兼容，纯命令序列处理）
-- **openpyxl 版本**：3.1（纯 Python，无依赖问题）
+- **pyserial 版本**：3.5（预期兼容，纯命令序列处理，待实测）
+- **openpyxl 版本**：3.1（纯 Python，预期无依赖问题，待实测）
 
-## Python 3.8 代码兼容性验证
+## Python 3.8 代码静态检查（未在 Windows 7 / Python 3.8 实机运行）
 
-### 语法检查
-- **f-strings**：代码使用 28 处 f-string，兼容 Python 3.6+，无问题
+### 语法静态检查
+- **f-strings**：静态检查见代码使用多处 f-string（Python 3.6+ 语法，预期兼容 Python 3.8）
 - **dict union `|` 运算符**：未在代码中发现（Python 3.10+ 特性，未检测到）
 - **`str.removeprefix`/`removesuffix`**：未在代码中发现（Python 3.9+ 特性，未检测到）
 - **Walrus 运算符 `:=`**：未在代码中发现
-- **其他 Python 3.9+ 特性**：未检测到任何专有语法
+- **其他 Python 3.9+ 特性**：静态检查未发现专有语法
 
-### 编译通过
+### 编译检查（待在 Python 3.8 环境执行）
+本环境无 `python3.8`，未实测 `python3.8 -m py_compile`；以下命令须在 Python 3.8 环境执行后才能确认语法：
 ```
-python3.8 -m py_compile src/U1270_Monitor.py
-# 输出: Syntax OK
+python3.8 -m py_compile src/U1270_Monitor.py src/core.py
 ```
+（仅在当前 Linux / Python 3.11 上以 `python3 -m py_compile` 做语法检查通过，不代表 Python 3.8 实测通过。）
 
-### 核心模块测试（Python 3.8.10 上实测）
-- `core.py` 模块：全部 5 个函数 (`safety_level`, `safety_color`, `SAFETY_TEXT`, 等）正常工作
-- `scale_unit()`：所有功能档位 (DCV, ACV, DIOD, DCI, ACI, RES, CONT, CAP, FREQ) 单位自动转换正常
-- `parse_value()`：数值解析 (含负数、OL、----、空字符串) 全部正常
-- `parse_conf()`：参数解析 (如 "DCV 1000") 正常
-- `fmt_range()`：量程格式化 正常
-- `map_func()`：功能映射 所有型号 (DCV, ACV, RES, DIOD, CONT, DCI, ACI, FREQ, CAP, TEMP) 正常
+### 核心模块预期检查（未在 Python 3.8.10 上实测，待验证）
+以下均为基于代码审查的预期行为，须在 Python 3.8 / Windows 7 实机运行 `tests/test_safety_level.py` 等测试后才能确认为实测结果：
+- `core.py` 模块：预期 `safety_level`、`safety_color`、`SAFETY_TEXT` 等正常工作（待验证）
+- `scale_unit()`：预期各功能档位 (DCV, ACV, DIOD, DCI, ACI, RES, CONT, CAP, FREQ) 单位自动转换正常（待验证）
+- `parse_value()`：预期数值解析 (含负数、OL、----、空字符串) 正常（待验证）
+- `parse_conf()`：预期参数解析 (如 "DCV 1000") 正常（待验证）
+- `fmt_range()`：预期量程格式化正常（待验证）
+- `map_func()`：预期功能映射 (DCV, ACV, RES, DIOD, CONT, DCI, ACI, FREQ, CAP, TEMP) 正常（待验证）
 
 ### PyInstaller build 尝试
 - 在本环境 (Linux, 无显示服务器) 下，PyInstaller 6.22.3 构建因 Python 3.8 编译未包含共享库而失败：
