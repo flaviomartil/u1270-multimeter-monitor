@@ -2,7 +2,6 @@
 
 [![Release](https://img.shields.io/github/v/release/wevachu/u1270-multimeter-monitor?color=blue)](https://github.com/wevachu/u1270-multimeter-monitor/releases)
 [![Stars](https://img.shields.io/github/stars/wevachu/u1270-multimeter-monitor?color=yellow)](https://github.com/wevachu/u1270-multimeter-monitor/stargazers)
-[![CI](https://github.com/wevachu/u1270-multimeter-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/wevachu/u1270-multimeter-monitor/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)](https://github.com/wevachu/u1270-multimeter-monitor/releases)
@@ -45,6 +44,10 @@
 
 ## 截图
 
+**深色 / 浅色主题切换**
+
+![主题切换](docs/demo.gif)
+
 ![界面](docs/screenshot.png)
 
 ![ISO 3864 安全色](docs/safety-colors.png)
@@ -86,6 +89,9 @@ pyinstaller --noconfirm --onedir --windowed --name U1270_Monitor src/U1270_Monit
 
 若设备管理器显示「PL2303HXA自2012已停产，请联系供货商」且没有 COM 口，
 请按 [docs/driver.md](docs/driver.md) 降级驱动。
+
+配套软件（官方 Logger、驱动、固件更新器）的下载地址、SHA-256 与注意事项见
+[docs/resources.md](docs/resources.md)。
 
 ## 使用说明
 
@@ -141,6 +147,7 @@ docs/                  截图、驱动说明、兼容性矩阵
 - [ ] 固件 4.02 完整 SCPI（远程切档、触发）
 - [ ] 长时间记录按小时分段
 - [ ] 多语言界面
+- [ ] 启用 GitHub Actions（账号级限制，已提交社区咨询；本地用 `check.bat` 代替）
 
 ## 参与贡献
 
@@ -151,7 +158,9 @@ docs/                  截图、驱动说明、兼容性矩阵
 - 补充截图到 `docs/`
 - 帮忙校对英文文档
 
-**写代码**：见 [CONTRIBUTING.md](CONTRIBUTING.md)，里面有 PR 自检清单和维护者审核清单。
+**写代码**：先跑一遍 `check.bat`（Windows）或 `./check.sh`（Linux/macOS），
+它会跑语法检查 + 114 个单元测试 + ruff，与 CI 内容一致。
+详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 适合上手的 Issue：[`good first issue`](https://github.com/wevachu/u1270-multimeter-monitor/labels/good%20first%20issue)
 

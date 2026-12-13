@@ -2,7 +2,6 @@
 
 [![Release](https://img.shields.io/github/v/release/wevachu/u1270-multimeter-monitor?color=blue)](https://github.com/wevachu/u1270-multimeter-monitor/releases)
 [![Stars](https://img.shields.io/github/stars/wevachu/u1270-multimeter-monitor?color=yellow)](https://github.com/wevachu/u1270-multimeter-monitor/stargazers)
-[![CI](https://github.com/wevachu/u1270-multimeter-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/wevachu/u1270-multimeter-monitor/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 English · [中文](README.md)
@@ -40,6 +39,10 @@ See [docs/compatibility.md](docs/compatibility.md) for the full matrix and how t
 - **Extras** — light/dark theme, significant-digit control, serial auto-negotiation, reverse-bias tag
 
 ## Screenshots
+
+**Light / dark theme switching**
+
+![Theme switching](docs/demo.gif)
 
 ![UI](docs/screenshot.png)
 
@@ -85,6 +88,9 @@ pyinstaller --noconfirm --onedir --windowed --name U1270_Monitor src/U1270_Monit
 If Device Manager shows "PL2303HXA discontinued" with no COM port, see
 [docs/driver.md](docs/driver.md).
 
+Download links, SHA-256 hashes and caveats for the companion software
+(Keysight Logger, driver, firmware updater) are in [docs/resources.md](docs/resources.md).
+
 ## Usage
 
 1. Plug in the IR cable, power on the meter, align the IR window (~1 cm)
@@ -123,7 +129,7 @@ not held by another app (Keysight Meter Logger).
 - [ ] Model compatibility matrix — Issue #10
 - [ ] Full SCPI for firmware 4.02+
 - [ ] Long-run logging with hourly rotation
-- [ ] UI localisation
+- [ ] Enable GitHub Actions (account-level restriction under review; use `check.bat` locally meanwhile)
 
 ## Contributing
 
