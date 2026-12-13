@@ -255,8 +255,8 @@ class MeterApp:
     def _build_ui(self):
         r = self.root
         r.title(f"{APP_NAME} · {APP_SUB}")
-        r.geometry("1040x730")
-        r.minsize(940, 680)
+        r.geometry("1000x780")
+        r.minsize(940, 760)
         r.configure(bg=C["bg"])
 
         # 顶部工具条
