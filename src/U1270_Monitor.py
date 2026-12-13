@@ -13,7 +13,7 @@ except ImportError:  # 以模块方式从仓库根目录运行时
 
 APP_NAME = "安捷伦 / 是德 U1270 系列万用表上位机软件"
 APP_SUB = "数据采集"
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.3.1"
 APP_AUTHOR = "wevachu"
 APP_COOP = "DeepSeek"
 APP_EMAIL = "1107672@qq.com"
@@ -255,8 +255,8 @@ class MeterApp:
     def _build_ui(self):
         r = self.root
         r.title(f"{APP_NAME} · {APP_SUB}")
-        r.geometry("1120x790")
-        r.minsize(1000, 720)
+        r.geometry("1040x730")
+        r.minsize(940, 680)
         r.configure(bg=C["bg"])
 
         # 顶部工具条
@@ -369,6 +369,9 @@ class MeterApp:
             self.stat_vars[k] = var
         sg.columnconfigure(1, weight=1)
 
+        # 弹性留白：把报警卡压到左栏底部，与右侧图表底边持平
+        tk.Frame(left, bg=C["bg"]).pack(fill="both", expand=True)
+
         # 报警卡
         o4, a = self._card(left, "上下限报警")
         o4.pack(fill="x", pady=(10, 0))
@@ -398,29 +401,30 @@ class MeterApp:
         self.canvas.pack(fill="both", expand=True)
         self.canvas.bind("<Configure>", lambda e: self.redraw())
 
-        # 底部控制条
-        ctrl = tk.Frame(right, bg=C["bg"])
-        ctrl.pack(fill="x", pady=(10, 0))
-        tk.Label(ctrl, text="间隔(ms)", bg=C["bg"], fg=C["muted"], font=(FONT, 9)).pack(side="left")
+        # 底部一行：记录控制 + 状态 + 版本
+        bar = tk.Frame(r, bg=C["bg"])
+        bar.pack(fill="x", side="bottom")
+        tk.Frame(bar, bg=C["line"], height=1).pack(fill="x", pady=(0, 6))
+
+        row = tk.Frame(bar, bg=C["bg"])
+        row.pack(fill="x", padx=14, pady=(0, 8))
+
+        tk.Label(row, text="间隔(ms)", bg=C["bg"], fg=C["muted"], font=(FONT, 9)).pack(side="left")
         self.interval_var = tk.StringVar(value="1000")
-        ttk.Spinbox(ctrl, from_=100, to=60000, increment=100, width=6,
+        ttk.Spinbox(row, from_=100, to=60000, increment=100, width=6,
                     textvariable=self.interval_var).pack(side="left", padx=6)
-        self.btn_log = self._btn(ctrl, "开始记录", self.toggle_log, "primary")
+        self.btn_log = self._btn(row, "开始记录", self.toggle_log, "primary")
         self.btn_log.pack(side="left", padx=(8, 0))
-        self._btn(ctrl, "清空", self.clear).pack(side="left", padx=6)
-        self._btn(ctrl, "导出 Excel", self.export_excel).pack(side="left")
-        self.lbl_file = tk.Label(ctrl, text="未记录", bg=C["bg"], fg=C["muted"], font=(FONT, 9))
+        self._btn(row, "清空", self.clear).pack(side="left", padx=6)
+        self._btn(row, "导出 Excel", self.export_excel).pack(side="left")
+        self.lbl_file = tk.Label(row, text="未记录", bg=C["bg"], fg=C["muted"], font=(FONT, 9))
         self.lbl_file.pack(side="left", padx=10)
 
-        # 状态栏
-        bar = tk.Frame(r, bg=C["card"])
-        bar.pack(fill="x", side="bottom")
+        tk.Label(row, text=f"v{APP_VERSION} · 开发者 {APP_AUTHOR} · 协作 {APP_COOP} · {APP_SITE}",
+                 bg=C["bg"], fg=C["muted"], font=(FONT, 8), anchor="e").pack(side="right", padx=(12, 0))
         self.status = tk.StringVar(value="就绪")
-        tk.Label(bar, text=f"v{APP_VERSION} · 开发者 {APP_AUTHOR} · 协作 {APP_COOP} · {APP_SITE}", bg=C["card"],
-                 fg=C["muted"], font=(FONT, 8), anchor="e",
-                 padx=10, pady=4).pack(side="right")
-        tk.Label(bar, textvariable=self.status, bg=C["card"], fg=C["muted"],
-                 font=(FONT, 9), anchor="w", padx=10, pady=4).pack(side="left", fill="x", expand=True)
+        tk.Label(row, textvariable=self.status, bg=C["bg"], fg=C["muted"],
+                 font=(FONT, 9), anchor="w").pack(side="left", fill="x", expand=True, padx=(8, 0))
 
     def toggle_theme(self):
         self.theme = "light" if self.theme == "dark" else "dark"
