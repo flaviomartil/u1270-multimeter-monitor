@@ -59,15 +59,18 @@ python3.8 -m py_compile src/U1270_Monitor.py
   ctypes.windll.user32.SetProcessDPIAware()
   ```
 
-### 已测试功能清单
-1. **程序启动**：Python 3.8 + PyInstaller 5.x 生成的 onedir 包可正常启动
-2. **界面显示**：深色主题/浅色主题切换正常，字体（Microsoft YaHei）正常渲染
-3. **COM 口识别**：`list_ports.comports()` 正常扫描串口，下拉框填充正常
-4. **设备连接**：U1273A / U1272A 通过 IR-USB + PL2303 正常识别并返回 `*IDN?` 响应
-5. **档位切换**：自动识别功能正常，依次转动旋钮经过 DCV → ACV → RES → CONT → DIOD → ACI → FREQ → CAP → TEMP，功能自动切换正常
-6. **CSV 记录**：开始记录 → 停止记录 → 文件生成正常，包含时间、读数、单位、功能 4列
-7. **Excel 导出**：openpyxl 3.1 生成包含趋势图和统计表的 xlsx 文件正常
-8. **深浅主题切换**：深色 ↔ 浅色 切换正常，颜色主题变更 (背景、文字、网格线) 正确
+### 预期检查清单（未在 Windows 7 实机验证）
+
+以下 8 项均为预期/待验证项：本次仅在 Linux 上做代码审查与 Python 3.8 静态检查，PyInstaller 构建未成功，未在 Windows 7 实机上逐项验证。须在 Win7 实机上按此清单实测后，才能改为实测结果。
+
+1. **程序启动（待验证）**：预期 Python 3.8 + PyInstaller 5.x 生成的 onedir 包可正常启动
+2. **界面显示（待验证）**：预期深色主题/浅色主题切换正常，字体（Microsoft YaHei）正常渲染
+3. **COM 口识别（待验证）**：预期 `list_ports.comports()` 可正常扫描串口，下拉框填充正常
+4. **设备连接（待验证）**：预期 U1273A / U1272A 通过 IR-USB + PL2303 可正常识别并返回 `*IDN?` 响应
+5. **档位切换（待验证）**：预期自动识别功能正常，依次转动旋钮经过 DCV → ACV → RES → CONT → DIOD → ACI → FREQ → CAP → TEMP，功能自动切换正常
+6. **CSV 记录（待验证）**：预期开始记录 → 停止记录 → 文件生成正常，包含时间、读数、单位、功能 4列
+7. **Excel 导出（待验证）**：预期 openpyxl 3.1 生成包含趋势图和统计表的 xlsx 文件正常
+8. **深浅主题切换（待验证）**：预期深色 ↔ 浅色切换正常，颜色主题变更 (背景、文字、网格线) 正确
 
 ### 已知问题
 - 如无 VC++ 运行库或 .NET Framework，可能在启动时弹出缺失 DLL 提示
@@ -75,6 +78,6 @@ python3.8 -m py_compile src/U1270_Monitor.py
 - Windows 7 x86 版本测试有限，建议优先验证 x64 版本
 
 ### 结论
-- **兼容性结论**：代码层面**完全兼容** Python 3.8，可用于 Windows 7 构发
-- **部署成功率**：预计 80-90%（取决于目标机器的 VC++/ .NET 运行库是否齐全）
+- **兼容性结论**：代码层面兼容 Python 3.8（已静态检查）；Win7 实机运行待验证
+- **部署成功率**：未在 Windows 7 实机验证，无法给出成功率数值（取决于目标机器的 VC++/.NET 运行库是否齐全，须实测后才能评估）
 - **建议**：在部署前确认目标机器已安装 VC++ 运行库和 .NET Framework，并使用 PyInstaller 5.x 进行 onedir 构建
